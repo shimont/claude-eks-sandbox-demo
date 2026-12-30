@@ -14,3 +14,8 @@ def test_skips_comments_and_empty_lines():
 def test_line_without_equals():
     with pytest.raises(ValueError):
         parse_env("STAGE")
+
+
+def test_keeps_equals_signs_in_value():
+    line = "DATABASE_URL=postgres://db:5432/app?sslmode=require\n"
+    assert parse_env(line) == {"DATABASE_URL": "postgres://db:5432/app?sslmode=require"}

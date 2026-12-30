@@ -10,6 +10,6 @@ def parse_env(text: str) -> dict[str, str]:
             continue
         if "=" not in line:
             raise ValueError(f"line {number} has no =")
-        parts = line.split("=")
+        parts = line.split("=", 1)
         values[parts[0].strip()] = parts[1].strip()
     return values
