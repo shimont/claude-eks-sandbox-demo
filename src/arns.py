@@ -3,7 +3,7 @@
 
 def parse(arn: str) -> dict[str, str]:
     """Split an ARN into service, region, account and resource."""
-    parts = arn.split(":")
+    parts = arn.split(":", 5)
     if len(parts) < 6 or parts[0] != "arn":
         raise ValueError(f"not an ARN: {arn!r}")
     return {

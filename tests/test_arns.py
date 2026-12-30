@@ -22,3 +22,8 @@ def test_by_service():
 def test_refuses_other_text():
     with pytest.raises(ValueError):
         parse("orders")
+
+
+def test_parse_keeps_colons_in_resource():
+    arn = "arn:aws:logs:us-east-1:123456789012:log-group:/aws/eks/demo/cluster"
+    assert parse(arn)["resource"] == "log-group:/aws/eks/demo/cluster"
