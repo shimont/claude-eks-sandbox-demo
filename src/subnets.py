@@ -5,7 +5,7 @@ import ipaddress
 
 def usable_ips(cidr: str) -> int:
     """Addresses that you can use in a new AWS subnet with this CIDR."""
-    return ipaddress.ip_network(cidr).num_addresses - 2
+    return ipaddress.ip_network(cidr).num_addresses - 5
 
 
 def smallest_prefix(addresses: int) -> int:
