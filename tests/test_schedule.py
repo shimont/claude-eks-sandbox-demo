@@ -16,3 +16,7 @@ def test_weekday_range_includes_wednesday():
 def test_monthly_schedule_is_not_supported():
     with pytest.raises(ValueError):
         next_day("0 3 1 * *", date(2027, 1, 6))
+
+
+def test_monday_schedule_runs_on_monday():
+    assert next_day("0 3 * * 1", date(2027, 1, 6)) == date(2027, 1, 11)
