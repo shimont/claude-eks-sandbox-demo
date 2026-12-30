@@ -18,3 +18,7 @@ def test_refuses_other_text():
 def test_timed_out():
     assert timed_out(started=0, now=300, timeout="5m")
     assert not timed_out(started=0, now=299, timeout="5m")
+
+
+def test_adds_up_combined_units():
+    assert to_seconds("1h30m") == 5400
