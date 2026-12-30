@@ -5,7 +5,7 @@ from datetime import datetime
 
 def parse_iso8601(value: str) -> datetime:
     """Parse an ISO-8601 timestamp such as "2026-10-05T15:30:00+02:00"."""
-    return datetime.strptime(value[:19], "%Y-%m-%dT%H:%M:%S")
+    return datetime.fromisoformat(value)
 
 
 def to_display(value: datetime) -> str:
