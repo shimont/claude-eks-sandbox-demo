@@ -12,3 +12,9 @@ def test_reads_plain_bytes():
 
 def test_total():
     assert total(["256Mi", "256Mi"]) == 536870912
+
+
+def test_reads_decimal_units():
+    assert to_bytes("512M") == 512000000
+    assert to_bytes("2k") == 2000
+    assert to_bytes("3G") == 3000000000
