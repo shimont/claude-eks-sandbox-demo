@@ -1,11 +1,11 @@
 """Read S3 event notifications, for the upload handler."""
 
-from urllib.parse import unquote
+from urllib.parse import unquote_plus
 
 
 def object_key(record: dict) -> str:
     """The name of the uploaded object, ready for GetObject."""
-    return unquote(record["s3"]["object"]["key"])
+    return unquote_plus(record["s3"]["object"]["key"])
 
 
 def new_objects(event: dict) -> list[str]:
