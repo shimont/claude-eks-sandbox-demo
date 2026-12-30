@@ -9,7 +9,7 @@ def weekday_matches(field: str, day: date) -> bool:
         return True
     for part in field.split(","):
         first, _, last = part.partition("-")
-        if int(first) <= day.weekday() <= int(last or first):
+        if int(first) <= day.isoweekday() % 7 <= int(last or first):
             return True
     return False
 
