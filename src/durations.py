@@ -7,10 +7,9 @@ SECONDS = {"s": 1, "m": 60, "h": 3600, "d": 86400}
 
 def to_seconds(text: str) -> int:
     """Turn a duration into seconds."""
-    found = re.match(r"(\d+)([smhd])", text)
-    if not found:
+    if not re.fullmatch(r"(\d+[smhd])+", text):
         raise ValueError(f"not a duration: {text!r}")
-    return int(found[1]) * SECONDS[found[2]]
+    return sum(int(n) * SECONDS[unit] for n, unit in re.findall(r"(\d+)([smhd])", text))
 
 
 def timed_out(started: float, now: float, timeout: str) -> bool:
