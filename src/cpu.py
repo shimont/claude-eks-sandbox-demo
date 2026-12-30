@@ -5,7 +5,7 @@ def to_millicores(quantity: str) -> int:
     """Turn a Kubernetes CPU quantity into millicores: "250m" is 250, "2" is 2000."""
     if quantity.endswith("m"):
         return int(quantity[:-1])
-    return int(float(quantity)) * 1000
+    return round(float(quantity) * 1000)
 
 
 def free_on_node(allocatable: str, requests: list[str]) -> int:
