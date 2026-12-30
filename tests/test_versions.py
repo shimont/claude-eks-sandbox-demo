@@ -16,3 +16,7 @@ def test_newest_skips_other_tags():
 def test_no_release():
     with pytest.raises(ValueError):
         newest(["latest"])
+
+
+def test_newest_compares_numbers_not_strings():
+    assert newest(["v1.9.3", "v1.10.0"]) == "v1.10.0"
