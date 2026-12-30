@@ -21,3 +21,7 @@ def test_call_tries_again():
 
     assert call(action, sleep=waits.append) == "ok"
     assert waits == [1, 2]
+
+
+def test_delay_never_exceeds_cap():
+    assert delays(8) == [1, 2, 4, 8, 16, 30, 30, 30]
