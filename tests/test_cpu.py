@@ -13,3 +13,8 @@ def test_free_on_node():
 def test_fits():
     assert fits("2", "4", ["1", "500m"])
     assert not fits("3", "4", ["1", "500m"])
+
+
+def test_reads_fractional_cpus():
+    assert to_millicores("1.5") == 1500
+    assert free_on_node("4", ["1.5", "1.5"]) == 1000
