@@ -12,4 +12,4 @@ def newest(tags: list[str]) -> str:
     releases = [tag for tag in tags if is_release(tag)]
     if not releases:
         raise ValueError("no release tag found")
-    return max(releases)
+    return max(releases, key=lambda tag: [int(n) for n in tag.removeprefix("v").split(".")])
